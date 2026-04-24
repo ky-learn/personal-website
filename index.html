@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Journey — 探索智能的边界</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+            display: ['Space Grotesk', 'Noto Sans SC', 'sans-serif'],
+          },
+          colors: {
+            brand: { 50: '#f0f4ff', 100: '#dbe4ff', 200: '#bac8ff', 300: '#91a7ff', 400: '#748ffc', 500: '#5c7cfa', 600: '#4c6ef5', 700: '#4263eb', 800: '#3b5bdb', 900: '#364fc1' },
+            surface: { 50: '#fefefe', 100: '#f8f9fc', 200: '#f1f3f9', 300: '#e9ecf5' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::selection { background: #dbe4ff; color: #364fc1; }
+    .hero-grid { background-image: linear-gradient(rgba(91,124,250,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(91,124,250,0.06) 1px, transparent 1px); background-size: 60px 60px; }
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .float-animation-delay { animation: float 6s ease-in-out infinite; animation-delay: -3s; }
+    @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(92,124,250,0.3); } 50% { box-shadow: 0 0 0 12px rgba(92,124,250,0); } }
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-fade-in-scale { animation: fadeInScale 0.6s ease-out forwards; }
+    .pulse-glow { animation: pulse-glow 2s infinite; }
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .video-container { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(54,79,193,0.08), 0 20px 40px -4px rgba(54,79,193,0.12); }
+    .post-card, .video-card { transition: all 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .post-card:hover, .video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -4px rgba(54,79,193,0.08), 0 24px 48px -8px rgba(54,79,193,0.06); }
+    .nav-scrolled { background: rgba(254,254,254,0.85); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid rgba(219,228,255,0.5); }
+    .scroll-progress { height: 2px; background: linear-gradient(90deg, #5c7cfa, #748ffc, #91a7ff); transform-origin: left; transition: transform 0.1s linear; }
+    .tag { transition: all 0.2s ease; }
+    .tag:hover { background: #dbe4ff; color: #364fc1; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f8f9fc; }
+    ::-webkit-scrollbar-thumb { background: #bac8ff; border-radius: 3px; }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .mobile-menu.open { transform: translateX(0); }
+  </style>
+</head>
+<body class="bg-surface-50 text-gray-800 font-sans antialiased">
+
+  <!-- 滚动进度条 -->
+  <div id="scrollProgress" class="scroll-progress fixed top-0 left-0 w-full z-[60] scale-x-0"></div>
+
+  <!-- 导航栏 -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-md"><i data-lucide="brain" class="text-white" style="width:18px;height:18px"></i></div>
+          <span class="font-display font-bold text-lg text-gray-900">AI Journey</span>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#home" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-600 rounded-lg hover:bg-brand-50">首页</a>
+          <a href="#posts" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-600 rounded-lg hover:bg-brand-50">文章</a>
+          <a href="#videos" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-600 rounded-lg hover:bg-brand-50">视频</a>
+          <a href="#about" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-600 rounded-lg hover:bg-brand-50">关于我</a>
+          <a href="#contact" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-brand-600 rounded-lg hover:bg-brand-50">联系</a>
+        </div>
+        <div class="hidden md:flex items-center gap-3">
+          <button id="searchToggle" class="p-2 text-gray-500 hover:text-brand-600 hover:bg-brand-50 rounded-lg"><i data-lucide="search" class="w-[18px] h-[18px]"></i></button>
+          <a href="#subscribe" class="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 text-white text-sm font-medium rounded-xl hover:bg-brand-700 shadow-md">订阅更新</a>
+        </div>
+        <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-600"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 移动端菜单 -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-white/95 backdrop-blur-xl z-[56] shadow-2xl">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-8"><span class="font-display font-bold text-lg text-gray-900">菜单</span><button id="mobileMenuClose" class="p-2 text-gray-500"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+      <div class="flex flex-col gap-1">
+        <a href="#home" class="mobile-nav-link px-4 py-3 text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl">🏠 首页</a>
+        <a href="#posts" class="mobile-nav-link px-4 py-3 text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl">📝 文章</a>
+        <a href="#videos" class="mobile-nav-link px-4 py-3 text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl">🎬 视频</a>
+        <a href="#about" class="mobile-nav-link px-4 py-3 text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl">👤 关于我</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 text-base font-medium text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-xl">✉️ 联系</a>
+      </div>
+      <div class="mt-8 pt-6 border-t border-gray-100"><a href="#subscribe" class="flex items-center justify-center gap-2 w-full px-5 py-3 bg-brand-600 text-white text-sm font-medium rounded-xl hover:bg-brand-700">订阅更新</a></div>
+    </div>
+  </div>
+
+  <!-- ==================== 英雄区 ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="absolute top-20 right-[15%] w-72 h-72 bg-brand-200/30 rounded-full blur-3xl float-animation"></div>
+    <div class="absolute bottom-20 left-[10%] w-64 h-64 bg-brand-100/40 rounded-full blur-3xl float-animation-delay"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 pt-28 pb-20 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <div class="animate-fade-in-up stagger-1 opacity-0"><div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 border border-brand-100 rounded-full mb-6"><span class="w-2 h-2 bg-brand-500 rounded-full pulse-glow"></span><span class="text-sm font-medium text-brand-700">正在探索 AI 的无限可能</span></div></div>
+          <h1 class="animate-fade-in-up stagger-2 opacity-0 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-[1.1] tracking-tight mb-6">你好，我是<span class="relative"><span class="bg-gradient-to-r from-brand-600 via-brand-500 to-brand-400 bg-clip-text text-transparent">AI探索者</span><svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 8" fill="none"><path d="M2 6c50-6 100-6 196 0" stroke="url(#underline-grad)" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="underline-grad" x1="0" y1="0" x2="200" y2="0"><stop stop-color="#4c6ef5"/><stop offset="1" stop-color="#91a7ff"/></linearGradient></defs></svg></span><br>记录每一步成长</h1>
+          <p class="animate-fade-in-up stagger-3 opacity-0 text-lg text-gray-500 leading-relaxed mb-8 max-w-lg">这里是我的AI学习笔记与思考空间。从大语言模型到计算机视觉，从理论原理到实践应用，与你分享我在AI赛道的所见所得。</p>
+          <div class="animate-fade-in-up stagger-4 opacity-0 flex flex-wrap gap-4"><a href="#posts" class="inline-flex items-center gap-2 px-7 py-3.5 bg-brand-600 text-white font-medium rounded-xl hover:bg-brand-700 shadow-lg">开始阅读</a><a href="#about" class="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-gray-700 font-medium rounded-xl border border-gray-200 hover:border-brand-200 hover:text-brand-600">了解更多</a></div>
+          <div class="animate-fade-in-up stagger-5 opacity-0 flex items-center gap-8 mt-12 pt-8 border-t border-gray-100"><div><div class="text-2xl font-display font-bold text-gray-900">8</div><div class="text-sm text-gray-400">篇文章</div></div><div class="w-px h-10 bg-gray-100"></div><div><div class="text-2xl font-display font-bold text-gray-900">127</div><div class="text-sm text-gray-400">天坚持</div></div><div class="w-px h-10 bg-gray-100"></div><div><div class="text-2xl font-display font-bold text-gray-900">3.2k</div><div class="text-sm text-gray-400">次阅读</div></div></div>
+        </div>
+        <div class="order-1 lg:order-2 animate-fade-in-scale opacity-0">
+          <div class="video-container relative aspect-video bg-gradient-to-br from-brand-50 to-surface-200 cursor-pointer group">
+            <img src="https://placehold.co/1200x630/4c6ef5/white?text=视频封面" alt="视频封面" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 flex items-center justify-center"><div class="w-20 h-20 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform"><i data-lucide="play" class="w-8 h-8 text-brand-600 ml-1"></i></div></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/60 to-transparent"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-brand-400 flex items-center justify-center border-2 border-white/50"><i data-lucide="user" class="w-5 h-5 text-white"></i></div><div><p class="text-white text-sm font-medium">听我聊聊为什么开始学习AI</p><p class="text-white/70 text-xs">2:34 · 自述视频</p></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 探索方向 -->
+  <section class="py-16 bg-white border-y border-gray-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8"><h2 class="text-sm font-semibold text-gray-400 uppercase tracking-widest">探索方向</h2><a href="#" class="text-sm text-brand-500 hover:text-brand-600">查看全部 →</a></div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="text-center p-3 bg-brand-50 rounded-xl text-brand-700 text-sm font-medium cursor-pointer">大语言模型</div>
+        <div class="text-center p-3 bg-surface-100 rounded-xl text-gray-600 text-sm font-medium cursor-pointer">计算机视觉</div>
+        <div class="text-center p-3 bg-surface-100 rounded-xl text-gray-600 text-sm font-medium cursor-pointer">AI 工具</div>
+        <div class="text-center p-3 bg-surface-100 rounded-xl text-gray-600 text-sm font-medium cursor-pointer">实战项目</div>
+        <div class="text-center p-3 bg-surface-100 rounded-xl text-gray-600 text-sm font-medium cursor-pointer">学习心得</div>
+        <div class="text-center p-3 bg-surface-100 rounded-xl text-gray-600 text-sm font-medium cursor-pointer">前沿论文</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 文章板块（带分类筛选） ==================== -->
+  <section id="posts" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div><div class="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-50 rounded-lg mb-4"><i data-lucide="pen-line" class="w-4 h-4 text-brand-500"></i><span class="text-sm font-medium text-brand-600">最新文章</span></div><h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 tracking-tight">思考与记录</h2><p class="text-gray-400 mt-2">在AI的世界里，每一步都值得被记录</p></div>
+        <div class="flex items-center gap-1 p-1 bg-surface-100 rounded-xl" id="filterTabs">
+          <button class="filter-btn active px-4 py-2 text-sm font-medium rounded-lg bg-white shadow-sm" data-filter="all">全部</button>
+          <button class="filter-btn px-4 py-2 text-sm font-medium rounded-lg" data-filter="llm">大模型</button>
+          <button class="filter-btn px-4 py-2 text-sm font-medium rounded-lg" data-filter="cv">视觉</button>
+          <button class="filter-btn px-4 py-2 text-sm font-medium rounded-lg" data-filter="practice">实践</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="postsGrid">
+        <!-- 卡片 1 - 大模型 -->
+        <article class="post-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm" data-category="llm">
+          <div class="relative h-48 overflow-hidden"><img src="https://placehold.co/600x400/5c7cfa/white?text=Transformer" alt="文章封面" class="w-full h-full object-cover"></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-3"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">大模型</span><span class="text-xs text-gray-400">2025-02-18</span></div><h3 class="text-xl font-display font-bold text-gray-800 mb-2 line-clamp-2">深入理解 Transformer 注意力机制</h3><p class="text-gray-500 text-sm line-clamp-3">从 Self-Attention 到 Multi-Head Attention，图解 Transformer 核心组件，带你彻底搞懂为什么它这么强大。</p><div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-3 text-xs text-gray-400"><span>📖 12 分钟</span><span>❤️ 234</span></div><a href="#" class="text-brand-500 text-sm font-medium hover:underline">阅读更多 →</a></div></div>
+        </article>
+        <!-- 卡片 2 - 实践 -->
+        <article class="post-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm" data-category="practice">
+          <div class="relative h-48 overflow-hidden"><img src="https://placehold.co/600x400/10b981/white?text=LoRA" alt="文章封面" class="w-full h-full object-cover"></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-3"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">实践</span><span class="text-xs text-gray-400">2025-02-10</span></div><h3 class="text-xl font-display font-bold text-gray-800 mb-2 line-clamp-2">大模型高效微调：LoRA 原理与实践</h3><p class="text-gray-500 text-sm line-clamp-3">仅需 0.5% 参数量就能达到全参数微调效果？手把手教你用 LoRA 微调 Llama 3。</p><div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-3 text-xs text-gray-400"><span>📖 18 分钟</span><span>❤️ 412</span></div><a href="#" class="text-brand-500 text-sm font-medium hover:underline">阅读更多 →</a></div></div>
+        </article>
+        <!-- 卡片 3 - 实践 -->
+        <article class="post-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm" data-category="practice">
+          <div class="relative h-48 overflow-hidden"><img src="https://placehold.co/600x400/8b5cf6/white?text=RAG" alt="文章封面" class="w-full h-full object-cover"></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-3"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">实践</span><span class="text-xs text-gray-400">2025-01-28</span></div><h3 class="text-xl font-display font-bold text-gray-800 mb-2 line-clamp-2">从零搭建 RAG 知识库：终极指南</h3><p class="text-gray-500 text-sm line-clamp-3">文档加载、分块、向量化、检索、生成……完整实现一个可商用的智能问答系统。</p><div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-3 text-xs text-gray-400"><span>📖 25 分钟</span><span>❤️ 567</span></div><a href="#" class="text-brand-500 text-sm font-medium hover:underline">阅读更多 →</a></div></div>
+        </article>
+        <!-- 卡片 4 - 视觉 -->
+        <article class="post-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm" data-category="cv">
+          <div class="relative h-48 overflow-hidden"><img src="https://placehold.co/600x400/ef4444/white?text=YOLO" alt="文章封面" class="w-full h-full object-cover"></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-3"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">视觉</span><span class="text-xs text-gray-400">2025-01-15</span></div><h3 class="text-xl font-display font-bold text-gray-800 mb-2 line-clamp-2">YOLOv8 自定义数据集训练与部署</h3><p class="text-gray-500 text-sm line-clamp-3">从标注、训练到 TensorRT 加速，30分钟教会你训练一个口罩检测模型。</p><div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-3 text-xs text-gray-400"><span>📖 22 分钟</span><span>❤️ 389</span></div><a href="#" class="text-brand-500 text-sm font-medium hover:underline">阅读更多 →</a></div></div>
+        </article>
+        <!-- 卡片 5 - 实践 -->
+        <article class="post-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm" data-category="practice">
+          <div class="relative h-48 overflow-hidden"><img src="https://placehold.co/600x400/3b82f6/white?text=Agent" alt="文章封面" class="w-full h-full object-cover"></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-3"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">实践</span><span class="text-xs text-gray-400">2025-01-05</span></div><h3 class="text-xl font-display font-bold text-gray-800 mb-2 line-clamp-2">构建 AI Agent：工具调用与记忆机制</h3><p class="text-gray-500 text-sm line-clamp-3">LangGraph 实战，让 AI 自主调用工具、规划任务，实现自动化工作流。</p><div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-3 text-xs text-gray-400"><span>📖 20 分钟</span><span>❤️ 276</span></div><a href="#" class="text-brand-500 text-sm font-medium hover:underline">阅读更多 →</a></div></div>
+        </article>
+        <!-- 卡片 6 - 大模型 -->
+        <article class="post-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm" data-category="llm">
+          <div class="relative h-48 overflow-hidden"><img src="https://placehold.co/600x400/f59e0b/white?text=Diffusion" alt="文章封面" class="w-full h-full object-cover"></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-3"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">大模型</span><span class="text-xs text-gray-400">2024-12-20</span></div><h3 class="text-xl font-display font-bold text-gray-800 mb-2 line-clamp-2">扩散模型原理：从 DDPM 到 Stable Diffusion</h3><p class="text-gray-500 text-sm line-clamp-3">一步步拆解扩散模型的数学原理，并用代码实现一个简单的图像生成器。</p><div class="mt-4 flex items-center justify-between"><div class="flex items-center gap-3 text-xs text-gray-400"><span>📖 30 分钟</span><span>❤️ 512</span></div><a href="#" class="text-brand-500 text-sm font-medium hover:underline">阅读更多 →</a></div></div>
+        </article>
+      </div>
+
+      <div class="text-center mt-12"><button id="loadMoreBtn" class="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-gray-600 font-medium rounded-xl border border-gray-200 hover:border-brand-200 hover:text-brand-600">加载更多</button></div>
+    </div>
+  </section>
+
+  <!-- ==================== 视频板块 ==================== -->
+  <section id="videos" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12"><div class="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-50 rounded-lg mb-4"><i data-lucide="video" class="w-4 h-4 text-brand-500"></i><span class="text-sm font-medium text-brand-600">视频库</span></div><h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 tracking-tight">用影像记录AI探索</h2><p class="text-gray-400 mt-2 max-w-2xl mx-auto">不仅是文字，更希望通过直观的视频与你分享项目实操、工具用法和思考过程</p></div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="video-card group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+          <div class="relative aspect-video bg-gray-100 overflow-hidden"><img src="https://placehold.co/600x400/4c6ef5/white?text=Transformer实战" class="w-full h-full object-cover group-hover:scale-105 transition-transform"><div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100"><div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center"><i data-lucide="play" class="w-6 h-6 text-brand-600 ml-0.5"></i></div></div><div class="absolute bottom-2 right-2 px-2 py-1 bg-black/60 text-white text-xs rounded-md">14:23</div></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-2"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">教程</span><span class="text-xs text-gray-400">2025-02-10</span></div><h3 class="text-lg font-display font-bold text-gray-800 mb-2 line-clamp-2">从零实现一个Transformer：逐行代码解读</h3><p class="text-gray-500 text-sm line-clamp-2">手把手带你用PyTorch搭建mini GPT。</p><div class="mt-4 flex justify-between items-center text-xs text-gray-400"><span><i data-lucide="eye" class="inline w-3.5 h-3.5"></i> 1.2k · <i data-lucide="thumbs-up" class="inline w-3.5 h-3.5"></i> 86</span><a href="#" class="text-brand-500 text-sm font-medium">观看 →</a></div></div>
+        </div>
+        <div class="video-card group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+          <div class="relative aspect-video bg-gray-100 overflow-hidden"><img src="https://placehold.co/600x400/10b981/white?text=LangChain+RAG" class="w-full h-full object-cover group-hover:scale-105"><div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100"><div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center"><i data-lucide="play" class="w-6 h-6 text-brand-600 ml-0.5"></i></div></div><div class="absolute bottom-2 right-2 px-2 py-1 bg-black/60 text-white text-xs rounded-md">21:05</div></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-2"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">项目实战</span><span class="text-xs text-gray-400">2025-01-28</span></div><h3 class="text-lg font-display font-bold text-gray-800 mb-2 line-clamp-2">构建企业级RAG知识库：LangChain + 向量数据库全流程</h3><p class="text-gray-500 text-sm line-clamp-2">从文档加载到检索问答，完整实现智能客服。</p><div class="mt-4 flex justify-between items-center text-xs text-gray-400"><span><i data-lucide="eye" class="inline w-3.5 h-3.5"></i> 2.7k · <i data-lucide="thumbs-up" class="inline w-3.5 h-3.5"></i> 203</span><a href="#" class="text-brand-500 text-sm font-medium">观看 →</a></div></div>
+        </div>
+        <div class="video-card group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+          <div class="relative aspect-video bg-gray-100 overflow-hidden"><img src="https://placehold.co/600x400/8b5cf6/white?text=YOLO目标检测" class="w-full h-full object-cover group-hover:scale-105"><div class="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100"><div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center"><i data-lucide="play" class="w-6 h-6 text-brand-600 ml-0.5"></i></div></div><div class="absolute bottom-2 right-2 px-2 py-1 bg-black/60 text-white text-xs rounded-md">18:42</div></div>
+          <div class="p-5"><div class="flex items-center gap-2 mb-2"><span class="text-xs font-medium text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">计算机视觉</span><span class="text-xs text-gray-400">2025-01-15</span></div><h3 class="text-lg font-display font-bold text-gray-800 mb-2 line-clamp-2">YOLOv8 自定义数据集训练：从标注到部署</h3><p class="text-gray-500 text-sm line-clamp-2">30分钟训练一个口罩检测模型，并实时推理。</p><div class="mt-4 flex justify-between items-center text-xs text-gray-400"><span><i data-lucide="eye" class="inline w-3.5 h-3.5"></i> 3.1k · <i data-lucide="thumbs-up" class="inline w-3.5 h-3.5"></i> 312</span><a href="#" class="text-brand-500 text-sm font-medium">观看 →</a></div></div>
+        </div>
+      </div>
+      <div class="text-center mt-12"><a href="#" class="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-gray-600 font-medium rounded-xl border border-gray-200 hover:border-brand-200 hover:text-brand-600">浏览全部视频</a></div>
+    </div>
+  </section>
+
+  <!-- ==================== 关于我 ==================== -->
+  <section id="about" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-2 flex flex-col items-center">
+          <div class="relative"><div class="w-64 h-64 lg:w-72 lg:h-72 rounded-3xl overflow-hidden shadow-2xl shadow-brand-100/50 rotate-3 hover:rotate-0 transition-transform"><img src="https://placehold.co/400x400/5c7cfa/white?text=Avatar" alt="头像" class="w-full h-full object-cover"></div><div class="absolute -top-4 -right-4 px-4 py-3 bg-white rounded-xl shadow-lg border float-animation"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center"><i data-lucide="code-2" class="w-4 h-4 text-brand-500"></i></div><div><div class="text-xs font-semibold">Python</div><div class="text-[10px] text-gray-400">熟练</div></div></div></div><div class="absolute -bottom-4 -left-4 px-4 py-3 bg-white rounded-xl shadow-lg border float-animation-delay"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center"><i data-lucide="brain" class="w-4 h-4 text-green-500"></i></div><div><div class="text-xs font-semibold">AI 学习</div><div class="text-[10px] text-gray-400">持续精进</div></div></div></div></div>
+        </div>
+        <div class="lg:col-span-3"><div class="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-50 rounded-lg mb-4"><i data-lucide="user" class="w-4 h-4 text-brand-500"></i><span class="text-sm font-medium text-brand-600">关于我</span></div><h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 tracking-tight mb-6">一个热爱AI的<br><span class="bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent">终身学习者</span></h2><div class="space-y-4 text-gray-500 leading-relaxed"><p>大家好！我是一名AI赛道的学习者和分享者。从第一次接触机器学习开始，我就被这个领域的魅力深深吸引——它让机器拥有了"理解"世界的能力。</p><p>这个博客是我记录学习过程的空间。我相信「教是最好的学」——把学到的东西用自己的话讲出来，不仅能帮助他人，更是对自己思维的梳理和升华。</p><p>在这里，你会看到关于大语言模型的深度解析、计算机视觉的实践项目、以及我在AI应用开发中的真实体验。每一篇文章，都是我成长的印记。</p></div><div class="mt-8 pt-8 border-t border-gray-100"><h3 class="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">技能标签</h3><div class="flex flex-wrap gap-2"><span class="tag px-3 py-1.5 bg-surface-100 text-gray-600 text-sm rounded-lg cursor-pointer">Python</span><span class="tag px-3 py-1.5 bg-surface-100 text-gray-600 text-sm rounded-lg cursor-pointer">PyTorch</span><span class="tag px-3 py-1.5 bg-surface-100 text-gray-600 text-sm rounded-lg cursor-pointer">Transformer</span><span class="tag px-3 py-1.5 bg-surface-100 text-gray-600 text-sm rounded-lg cursor-pointer">LangChain</span><span class="tag px-3 py-1.5 bg-surface-100 text-gray-600 text-sm rounded-lg cursor-pointer">Computer Vision</span><span class="tag px-3 py-1.5 bg-surface-100 text-gray-600 text-sm rounded-lg cursor-pointer">Prompt Engineering</span><span class="tag px-3 py-1.5 bg-surface-100 text-gray-600 text-sm rounded-lg cursor-pointer">RAG</span><span class="tag px-3 py-1.5 bg-surface-100 text-gray-600 text-sm rounded-lg cursor-pointer">Fine-tuning</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅板块 -->
+  <section id="subscribe" class="py-20 lg:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 hero-grid opacity-50"></div><div class="absolute top-0 right-0 w-96 h-96 bg-brand-100/30 rounded-full blur-3xl"></div><div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-50/50 rounded-full blur-3xl"></div>
+    <div class="relative max-w-2xl mx-auto px-6 text-center"><div class="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-50 rounded-lg mb-4"><i data-lucide="sparkles" class="w-4 h-4 text-brand-500"></i><span class="text-sm font-medium text-brand-600">加入社区</span></div><h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 mb-4">不错过每一次更新</h2><p class="text-gray-500 mb-8">每周一封邮件，分享最新的学习笔记、项目心得和AI前沿动态。</p><form id="subscribeForm" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto"><div class="flex-1 relative"><i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i><input type="email" id="emailInput" placeholder="your@email.com" required class="w-full pl-11 pr-4 py-3.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-brand-300"></div><button type="submit" class="px-7 py-3.5 bg-brand-600 text-white font-medium rounded-xl hover:bg-brand-700">订阅 ✨</button></form><p class="mt-4 text-xs text-gray-400">已有 <span class="font-semibold">128</span> 位朋友加入</p></div>
+  </section>
+
+  <!-- 联系板块 -->
+  <section id="contact" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="text-center mb-12"><div class="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-50 rounded-lg mb-4"><i data-lucide="message-circle" class="w-4 h-4 text-brand-500"></i><span class="text-sm font-medium text-brand-600">联系我</span></div><h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900">一起交流</h2><p class="text-gray-400 mt-2">对AI有想法？欢迎随时交流，我很期待和你的对话</p></div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto"><a href="#" class="group flex flex-col items-center gap-3 p-6 bg-surface-50 rounded-2xl border border-gray-100 hover:border-brand-200 hover:bg-brand-50/30 transition-all"><div class="w-12 h-12 rounded-xl bg-brand-50 group-hover:bg-brand-100 flex items-center justify-center"><i data-lucide="twitter" class="w-5 h-5 text-brand-500"></i></div><span class="text-sm font-medium text-gray-700 group-hover:text-brand-600">Twitter</span></a><a href="#" class="group flex flex-col items-center gap-3 p-6 bg-surface-50 rounded-2xl border border-gray-100 hover:border-brand-200 hover:bg-brand-50/30"><div class="w-12 h-12 rounded-xl bg-gray-100 group-hover:bg-gray-200 flex items-center justify-center"><i data-lucide="github" class="w-5 h-5 text-gray-700"></i></div><span class="text-sm font-medium">GitHub</span></a><a href="#" class="group flex flex-col items-center gap-3 p-6 bg-surface-50 rounded-2xl border border-gray-100 hover:border-brand-200"><div class="w-12 h-12 rounded-xl bg-green-50 group-hover:bg-green-100 flex items-center justify-center"><i data-lucide="message-square" class="w-5 h-5 text-green-500"></i></div><span class="text-sm font-medium">微信</span></a><a href="#" class="group flex flex-col items-center gap-3 p-6 bg-surface-50 rounded-2xl border border-gray-100"><div class="w-12 h-12 rounded-xl bg-red-50 group-hover:bg-red-100 flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5 text-red-400"></i></div><span class="text-sm font-medium">邮箱</span></a></div></div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="py-12 border-t border-gray-100"><div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="flex flex-col md:flex-row items-center justify-between gap-4"><div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center"><i data-lucide="brain" class="w-3.5 h-3.5 text-white"></i></div><span class="font-display font-bold text-sm text-gray-900">AI Journey</span></div><p class="text-sm text-gray-400">© 2024 AI Journey. 用好奇心驱动成长 🚀</p><div class="flex items-center gap-4"><a href="#" class="text-sm text-gray-400 hover:text-brand-500">RSS</a><a href="#" class="text-sm text-gray-400 hover:text-brand-500">Sitemap</a></div></div></div></footer>
+
+  <button id="backToTop" class="fixed bottom-6 right-6 w-11 h-11 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-xl shadow-lg text-gray-600 hover:text-brand-600 hover:border-brand-200 transition-all opacity-0 translate-y-4 pointer-events-none z-40 flex items-center justify-center"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+
+  <script>
+    // 初始化 Lucide 图标
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    // 滚动进度条、导航栏样式
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollTop / maxScroll;
+      const progressBar = document.getElementById('scrollProgress');
+      if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+      
+      const nav = document.getElementById('navbar');
+      if (scrollTop > 50) nav.classList.add('nav-scrolled');
+      else nav.classList.remove('nav-scrolled');
+
+      const backBtn = document.getElementById('backToTop');
+      if (scrollTop > 300) { backBtn.style.opacity = '1'; backBtn.style.transform = 'translateY(0)'; backBtn.style.pointerEvents = 'auto'; }
+      else { backBtn.style.opacity = '0'; backBtn.style.transform = 'translateY(20px)'; backBtn.style.pointerEvents = 'none'; }
+    });
+
+    document.getElementById('backToTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // 移动菜单
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileClose = document.getElementById('mobileMenuClose');
+    function openMobileMenu() { mobileMenu.classList.add('open'); mobileOverlay.classList.remove('hidden'); setTimeout(() => mobileOverlay.classList.add('opacity-100'), 10); }
+    function closeMobileMenu() { mobileMenu.classList.remove('open'); mobileOverlay.classList.remove('opacity-100'); setTimeout(() => mobileOverlay.classList.add('hidden'), 300); }
+    mobileBtn?.addEventListener('click', openMobileMenu);
+    mobileClose?.addEventListener('click', closeMobileMenu);
+    mobileOverlay?.addEventListener('click', closeMobileMenu);
+
+    // 文章分类筛选
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const articles = document.querySelectorAll('#postsGrid .post-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => { b.classList.remove('active', 'bg-white', 'shadow-sm'); b.classList.add('bg-transparent'); });
+        btn.classList.add('active', 'bg-white', 'shadow-sm');
+        articles.forEach(article => {
+          if (filter === 'all' || article.getAttribute('data-category') === filter) {
+            article.style.display = '';
+          } else {
+            article.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
